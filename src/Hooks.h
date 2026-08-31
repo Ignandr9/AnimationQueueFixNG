@@ -12,7 +12,6 @@ namespace Hooks
 			
 			SKSE::AllocTrampoline(14);
 			auto& trampoline = SKSE::GetTrampoline();
-
 			_LoadAnim = trampoline.write_call<5>(hook.address() + 0x2B, LoadAnim);
 		}
 

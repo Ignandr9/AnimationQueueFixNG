@@ -1,12 +1,11 @@
 set(ROOT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/..")
 
 set(SOURCE_DIR "${ROOT_DIR}/src")
-set(SOURCE_FILES
-	"${SOURCE_DIR}/Hooks.cpp"
-	"${SOURCE_DIR}/Hooks.h"
-	"${SOURCE_DIR}/main.cpp"
-	"${SOURCE_DIR}/Offsets.h"
-	"${SOURCE_DIR}/PCH.h"
+file(
+	GLOB_RECURSE SOURCE_FILES
+	CONFIGURE_DEPENDS
+		"${SOURCE_DIR}/*.cpp"
+		"${SOURCE_DIR}/*.h"
 )
 
 source_group(TREE "${ROOT_DIR}" FILES ${SOURCE_FILES})
@@ -42,6 +41,12 @@ target_compile_features(
 		cxx_std_20
 )
 
+target_compile_definitions(
+	"${PROJECT_NAME}"
+	PRIVATE
+		NOMINMAX
+)
+
 if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
 	target_compile_options(
 		"${PROJECT_NAME}"
@@ -49,8 +54,6 @@ if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
 			"/sdl"	# Enable Additional Security Checks
 			"/utf-8"	# Set Source and Executable character sets to UTF-8
 #			"/Zi"	# Debug Information Format
-
-			"/await"
 
 			"/permissive-"	# Standards conformance
 			"/Zc:preprocessor"	# Enable preprocessor conformance mode
@@ -76,7 +79,7 @@ target_include_directories(
 		"${SOURCE_DIR}"
 )
 
-add_subdirectory("$ENV{CommonLibSSEPath_NG}" CommonLibSSE EXCLUDE_FROM_ALL)
+add_subdirectory("$ENV{CommonLibSSEPath}" CommonLibSSE EXCLUDE_FROM_ALL)
 
 target_link_libraries(
 	"${PROJECT_NAME}"
