@@ -1,0 +1,14 @@
+{
+  "configurations": [
+    {
+      "name": "x64-Release",
+      "generator": "Ninja",
+      "configurationType": "RelWithDebInfo",
+      "buildRoot": "${projectDir}\\out\\build\\${name}",
+      "installRoot": "${projectDir}\\out\\install\\${name}",
+      "cmakeCommandArgs": "-DVCPKG_TARGET_TRIPLET=x64-windows-static-md -DCommonLibSSEPath=\"D:/Game images/Mods skyrim/CommonLibSSE-NG\" -DCompiledPluginsPath=\"${projectDir}/out/install/${name}\" -DENABLE_SKYRIM_VR=OFF -DCOPY_OUTPUT=OFF",
+      "inheritEnvironments": [ "msvc_x64_x64" ],
+      "cmakeToolchain": "D:/vcpkg/scripts/buildsystems/vcpkg.cmake"
+    }
+  ]
+}

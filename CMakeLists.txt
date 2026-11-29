@@ -17,6 +17,8 @@ macro(set_from_environment VARIABLE)
 	endif()
 endmacro()
 
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
+
 set_from_environment(CompiledPluginsPath)
 if(NOT DEFINED CompiledPluginsPath)
 	message(FATAL_ERROR "CompiledPluginsPath is not set")
