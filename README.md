@@ -1,7 +1,7 @@
 
 Important: I did not use manifest mode in this project; instead, I included all headers directly. Please keep this in mind when building the project. I have provided more details below.
 
-It still doesn't work well!!!
+It still doesn't work well!!! The T-pose still appears frequently in version 1.7.104.
 
 # Animation Queue Fix NG
 — fork with Skyrim AE 1.7.104 support
