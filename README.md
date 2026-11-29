@@ -1,6 +1,5 @@
-
-
-# Animation Queue Fix — fork with Skyrim AE 1.7.104 support
+# Animation Queue Fix NG
+— fork with Skyrim AE 1.7.104 support
 
 A fork of [Ershin's AnimationQueueFix](https://github.com/ersh1/AnimationQueueFix) with a vtable-based hook that works on **Skyrim SE, AE (including 1.7.104) and VR** from a single build.
 
