@@ -78,8 +78,15 @@ target_include_directories(
 		"${CMAKE_CURRENT_BINARY_DIR}/src"
 		"${SOURCE_DIR}"
 )
+message(STATUS "CommonLibSSEPath = '${CommonLibSSEPath}'")
+if(NOT CommonLibSSEPath)
+    message(FATAL_ERROR "CommonLibSSEPath is not set. Pass -DCommonLibSSEPath=<path to CommonLibSSE-NG>.")
+endif()
+if(NOT EXISTS "${CommonLibSSEPath}/CMakeLists.txt")
+    message(FATAL_ERROR "CommonLibSSEPath='${CommonLibSSEPath}' does not contain CMakeLists.txt")
+endif()
 
-add_subdirectory("$ENV{CommonLibSSEPath}" CommonLibSSE EXCLUDE_FROM_ALL)
+add_subdirectory("${CommonLibSSEPath}" CommonLibSSE EXCLUDE_FROM_ALL)
 
 target_link_libraries(
 	"${PROJECT_NAME}"
